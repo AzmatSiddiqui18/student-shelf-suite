@@ -2,104 +2,141 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
+/* HostelKart Design System
+   Navy Blue + Off-White, Gold accent only.
+   All colors HSL.
 */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Off-white surfaces */
+    --background: 60 14% 96%;          /* #F5F5F0 */
+    --background-alt: 60 18% 97%;      /* #FAFAF7 */
+    --foreground: 240 26% 14%;         /* #1A1A2E */
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 240 26% 14%;
+    --card-border: 60 9% 89%;          /* #E8E8E0 */
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 240 26% 14%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Navy */
+    --primary: 222 53% 24%;            /* #1B2F5E */
+    --primary-foreground: 60 14% 96%;
+    --primary-dark: 217 70% 10%;       /* #0A1628 */
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 60 14% 92%;
+    --secondary-foreground: 222 53% 24%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 60 12% 93%;
+    --muted-foreground: 222 15% 38%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 222 53% 24%;
+    --accent-foreground: 60 14% 96%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    /* Gold */
+    --gold: 42 60% 55%;                /* #D4A847 */
+    --gold-foreground: 217 70% 10%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --destructive: 0 70% 48%;
+    --destructive-foreground: 60 14% 96%;
 
-    --radius: 0.5rem;
+    --success: 152 55% 38%;
+    --success-foreground: 60 14% 96%;
+
+    --border: 60 9% 89%;
+    --input: 60 9% 89%;
+    --ring: 222 53% 24%;
+
+    --radius: 0.75rem;
+
+    --shadow-card: 0 4px 16px -6px hsl(217 70% 10% / 0.08), 0 2px 4px -2px hsl(217 70% 10% / 0.04);
+    --shadow-elev: 0 12px 40px -12px hsl(217 70% 10% / 0.18);
+    --gradient-hero: linear-gradient(135deg, hsl(217 70% 10%) 0%, hsl(222 53% 24%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(42 60% 55%) 0%, hsl(38 70% 48%) 100%);
 
     --sidebar-background: 0 0% 98%;
-
     --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-primary: 222 53% 24%;
+    --sidebar-primary-foreground: 60 14% 96%;
+    --sidebar-accent: 60 14% 92%;
+    --sidebar-accent-foreground: 222 53% 24%;
+    --sidebar-border: 60 9% 89%;
+    --sidebar-ring: 222 53% 24%;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --background: 217 70% 6%;
+    --foreground: 60 14% 96%;
+    --card: 222 53% 14%;
+    --card-foreground: 60 14% 96%;
+    --popover: 222 53% 14%;
+    --popover-foreground: 60 14% 96%;
+    --primary: 60 14% 96%;
+    --primary-foreground: 222 53% 24%;
+    --secondary: 222 30% 20%;
+    --secondary-foreground: 60 14% 96%;
+    --muted: 222 30% 18%;
+    --muted-foreground: 60 10% 70%;
+    --accent: 222 30% 20%;
+    --accent-foreground: 60 14% 96%;
+    --gold: 42 60% 55%;
+    --gold-foreground: 217 70% 10%;
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 60 14% 96%;
+    --border: 222 30% 22%;
+    --input: 222 30% 22%;
+    --ring: 60 14% 96%;
   }
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
-
+  * { @apply border-border; }
+  html { font-family: 'Inter', system-ui, sans-serif; }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+  h1, h2, h3, h4, h5 { font-family: 'Poppins', 'Inter', sans-serif; @apply tracking-tight; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .card-soft {
+    @apply bg-card text-card-foreground rounded-xl border;
+    border-color: hsl(var(--card-border));
+    box-shadow: var(--shadow-card);
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-medium;
+    border-color: hsl(var(--card-border));
+  }
+  .gold-badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold;
+    background: hsl(var(--gold));
+    color: hsl(var(--gold-foreground));
+  }
+}
+
+@layer utilities {
+  .bg-hero { background: var(--gradient-hero); }
+  .bg-gold-grad { background: var(--gradient-gold); }
+  .text-balance { text-wrap: balance; }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+  @keyframes float-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-float-up { animation: float-up 0.6s ease-out both; }
+  @keyframes shimmer {
+    0% { background-position: -800px 0; }
+    100% { background-position: 800px 0; }
+  }
+  .skeleton {
+    background: linear-gradient(90deg, hsl(var(--muted)) 0%, hsl(var(--background-alt)) 50%, hsl(var(--muted)) 100%);
+    background-size: 800px 100%;
+    animation: shimmer 1.4s infinite linear;
   }
 }

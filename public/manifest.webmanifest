@@ -1,0 +1,12 @@
+{
+  "name": "HostelKart",
+  "short_name": "HostelKart",
+  "description": "Your campus store, delivered to your hostel door.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F5F0",
+  "theme_color": "#0A1628",
+  "icons": [
+    { "src": "/favicon.ico", "sizes": "64x64", "type": "image/x-icon" }
+  ]
+}
