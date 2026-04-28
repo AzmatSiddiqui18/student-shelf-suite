@@ -1,10 +1,10 @@
 import { ShoppingBag, Users, Truck, Smile } from "lucide-react";
 
 const TEAM = [
-  { name: "Venkat Rajesh", role: "Founder & Backend", img: "https://i.pravatar.cc/200?img=11" },
-  { name: "Nagnath Dafale", role: "Frontend Lead", img: "https://i.pravatar.cc/200?img=14" },
-  { name: "Sakib Shaikh", role: "Product & Design", img: "https://i.pravatar.cc/200?img=15" },
-  { name: "Numan Hussain", role: "Operations", img: "https://i.pravatar.cc/200?img=33" },
+  { name: "Numan Hussain", role: "Team Lead & Main Developer" },
+  { name: "Venkat Rajesh", role: "Backend" },
+  { name: "Nagnath Dafale", role: "Frontend Lead" },
+  { name: "Sakib Shaikh", role: "Product & Design" },
 ];
 
 const STEPS = [
@@ -49,7 +49,9 @@ export default function About() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {TEAM.map(t => (
             <div key={t.name} className="card-soft p-6 text-center">
-              <img src={t.img} alt={t.name} className="h-24 w-24 mx-auto rounded-full object-cover mb-3" />
+              <div className="h-24 w-24 mx-auto rounded-full bg-primary text-primary-foreground flex items-center justify-center mb-3 font-display text-2xl font-bold">
+                {t.name.split(" ").map(n => n[0]).join("")}
+              </div>
               <div className="font-display font-bold text-primary">{t.name}</div>
               <div className="text-xs text-muted-foreground">{t.role}</div>
             </div>
