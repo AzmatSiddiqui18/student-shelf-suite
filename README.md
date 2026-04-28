@@ -231,6 +231,6 @@ MIT © HostelKart team
 ## 🙏 Acknowledgements
 
 - **Prof. Yuvraj Nikam** — for guidance & mentorship
-- **Symbiosis Institute** — for the campus & community
+- **MIT Art Design & Technology University, Pune** — for the campus & community
 - **Supabase** — for an incredible BaaS
 - **shadcn/ui**, **Tailwind**, **Lucide**, **Unsplash** — for making this beautiful
