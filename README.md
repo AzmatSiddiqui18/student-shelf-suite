@@ -1,5 +1,11 @@
 <div align="center">
 
+<img src="./assets/student-shelf-suite-banner.svg" alt="HostelKart · Student Shelf Suite project banner" width="100%"/>
+
+</div>
+
+<div align="center">
+
 # HostelKart · Student Shelf Suite
 
 **Campus commerce with collaborative group ordering and vendor workflows.**
