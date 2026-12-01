@@ -1,114 +1,68 @@
-# HostelKart — Campus Commerce for Hostel Students
+<div align="center">
 
-A full-stack campus-commerce application designed around a specific logistics problem: students living in hostels need a convenient way to discover products, place orders and coordinate delivery without leaving campus.
+# HostelKart · Student Shelf Suite
 
-The product combines a storefront and shopping flow with student accounts, group ordering, vendor operations, delivery slots and feedback.
+**Campus commerce with collaborative group ordering and vendor workflows.**
+
+[![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://react.dev/) [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/) [![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)](https://vite.dev/) [![Supabase](https://img.shields.io/badge/Supabase-Realtime-3FCF8E?logo=supabase&logoColor=white)](https://supabase.com/)
+
+<img src="https://skillicons.dev/icons?i=react,ts,vite,tailwind,supabase,postgres" alt="React, TypeScript, Vite, Tailwind CSS, Supabase and PostgreSQL" />
+
+</div>
 
 ## Product workflows
 
-### Student shopping
-- Browse products by category.
-- Search and filter the catalogue.
-- View product details, specifications, reviews and related products.
-- Maintain a wishlist and shopping cart.
-- Complete a guided checkout flow with delivery details, slot selection and order review.
-- View order history and order-status progress.
+- **Student shop:** catalogue, search, product details, wishlist, cart and checkout.
+- **Group orders:** six-character invite code, shared cart state and Supabase Realtime updates.
+- **Vendor dashboard:** product management, order queue and earnings view.
+- **Account & support:** order history, complaints, FAQs and feedback.
 
-### Group ordering
-- A group leader creates an order and receives a six-character join code.
-- Other students join using that code.
-- Group state is synchronized through Supabase Realtime.
-- The leader can lock the group and proceed to checkout.
+## Stack
 
-### Vendor operations
-- Vendor dashboard with product and order views.
-- Order queue and weekly earnings visualization.
-- Role-based access for vendor functionality.
+React 18 · TypeScript · Vite · Tailwind CSS · React Router · TanStack Query · Supabase PostgreSQL · Auth · Realtime
 
-### Campus support
-- Complaints, feedback and contact forms.
-- FAQ content and star-rating feedback.
-- Responsive navigation and loading skeletons.
-- Basic PWA manifest.
+## Run locally
 
-## Architecture
+**Requirements:** Node.js 18+, npm, Supabase project.
 
-| Layer | Implementation |
-|---|---|
-| UI | React 18, TypeScript, Vite |
-| Styling | Tailwind CSS, shadcn/ui, Radix UI |
-| Routing | React Router |
-| Data fetching | TanStack Query |
-| Forms | React Hook Form, Zod |
-| Charts | Recharts |
-| Backend services | Supabase |
-| Data | PostgreSQL, Supabase Auth, Row Level Security, Realtime |
-| Client state | React Context for auth/cart; localStorage wishlist |
-
-The database scripts are in `supabase/schema.sql` and `supabase/seed.sql`. The seed file is intended for development/demo data, not production records.
-
-## Screenshots
-
-No application screenshots are currently committed in this repository. The `public/placeholder.svg` file is a placeholder asset, not a product screenshot. Add real captures of the home, shop, group-order and vendor screens here when available.
-
-## Local setup
-
-### Requirements
-
-- Node.js 18+
-- npm
-- A Supabase project
-
-```bash
+~~~bash
 git clone https://github.com/AzmatSiddiqui18/student-shelf-suite.git
 cd student-shelf-suite
 npm install
-```
+~~~
 
-Configure the Supabase client for your own project. The current project source includes a client configuration file; replace any project-specific values with your own URL and public anon key. Do not put a service-role key in browser code.
+In Supabase SQL Editor, run these files in order:
 
-Run the schema and seed scripts in the Supabase SQL Editor, in this order:
+1. **supabase/schema.sql**
+2. **supabase/seed.sql**
 
-1. `supabase/schema.sql`
-2. `supabase/seed.sql`
+Configure the Supabase URL and public anon/publishable key in the client configuration, then:
 
-Enable the Email provider in Supabase Authentication and review the RLS policies before using non-demo data.
-
-Start the app:
-
-```bash
+~~~bash
 npm run dev
-```
+npm run build
+npm run lint
+npm test
+~~~
 
-The Vite development server prints the local URL (normally `http://localhost:5173`).
+Open http://localhost:5173.
 
-## Key routes
+## Project layout
 
-The route set includes the home page, shop, product detail, cart, checkout, order confirmation, order history/detail, profile, login/register, group orders, vendor dashboard, complaints, feedback, contact and about pages.
-
-## Repository map
-
-```text
+~~~text
 src/
-├── components/       # Product cards, skeletons, route protection, layout
+├── components/       # Product UI, layout and route protection
 ├── contexts/         # Authentication and cart state
 ├── hooks/            # Wishlist and shared hooks
-├── lib/              # Supabase client, types and formatting helpers
-├── pages/            # Shopping, checkout, account, vendor and support views
-└── App.tsx           # Routing and application providers
-
+├── lib/              # Supabase client and types
+└── pages/            # Shop, checkout, group orders, vendor and support
 supabase/
-├── schema.sql        # Tables, relationships, policies and triggers
-└── seed.sql          # Development seed data
-```
+├── schema.sql
+└── seed.sql
+~~~
 
-## Demo and production boundaries
+## Deploy
 
-- Checkout currently includes mock payment choices; no live payment processor is integrated.
-- Use a separate Supabase project for development and production.
-- Verify RLS policies and server-side authorization before handling real student, vendor or order data.
-- Replace seed content and test accounts before any real deployment.
+The Vite client is suitable for Vercel. Connect the correct Supabase project and apply the schema/seed scripts before deployment.
 
-## What this project demonstrates
-
-A multi-role full-stack product with a real-time collaborative workflow, database-backed catalog and orders, vendor operations, and a defined student-facing user journey.
+**Production checklist:** verify Row Level Security, role checks, test accounts and checkout behaviour. Payment options are mock flows, not a live payment integration.
