@@ -1,236 +1,114 @@
-# 🛒 HostelKart
+# HostelKart — Campus Commerce for Hostel Students
 
-> **Your campus store, delivered to your hostel door.**
-> A full-stack e-commerce platform built for hostel students — featuring solo & group ordering, slot-based delivery, vendor dashboards, complaints, and feedback.
+A full-stack campus-commerce application designed around a specific logistics problem: students living in hostels need a convenient way to discover products, place orders and coordinate delivery without leaving campus.
 
-[![Live Demo](https://img.shields.io/badge/demo-coming_soon-D4A847?style=flat-square)]() &nbsp;
-[![Stack](https://img.shields.io/badge/stack-React_18_·_TS_·_Vite_·_Tailwind_·_Supabase-1B2F5E?style=flat-square)]()
+The product combines a storefront and shopping flow with student accounts, group ordering, vendor operations, delivery slots and feedback.
 
----
+## Product workflows
 
-## 📸 Screenshots
+### Student shopping
+- Browse products by category.
+- Search and filter the catalogue.
+- View product details, specifications, reviews and related products.
+- Maintain a wishlist and shopping cart.
+- Complete a guided checkout flow with delivery details, slot selection and order review.
+- View order history and order-status progress.
 
-> _Add screenshots of `/`, `/shop`, `/cart`, `/group-orders`, `/vendor` here._
+### Group ordering
+- A group leader creates an order and receives a six-character join code.
+- Other students join using that code.
+- Group state is synchronized through Supabase Realtime.
+- The leader can lock the group and proceed to checkout.
 
----
+### Vendor operations
+- Vendor dashboard with product and order views.
+- Order queue and weekly earnings visualization.
+- Role-based access for vendor functionality.
 
-## ✨ Features
+### Campus support
+- Complaints, feedback and contact forms.
+- FAQ content and star-rating feedback.
+- Responsive navigation and loading skeletons.
+- Basic PWA manifest.
 
-- 🏠 **Marketing homepage** with hero, categories strip, featured products, flash deals & countdown, vendor spotlight, testimonials.
-- 🛍️ **Shop** with sidebar filters (category, price, rating, discount, vendor, in-stock), sort bar, active-filter chips, mobile drawer.
-- 📦 **Product detail**: gallery, tabs (description / specs / reviews), similar products, "customers also bought".
-- 🛒 **Cart + Checkout**: 4-step flow (delivery → slot → payment → review) with mock UPI QR, mock card, COD.
-- 👥 **Group Orders**: leader creates with 6-char join code, members join via code, **live updates via Supabase Realtime**, leader can lock & checkout.
-- 👤 **Auth & Profile**: email/password (Supabase), auto-profile creation on signup, editable profile, order history with status tracker.
-- 📊 **Vendor Dashboard** (`role=vendor`): stats, product list, order queue, weekly earnings chart (Recharts).
-- 📢 **Complaints / Feedback / Contact**: inserts into Supabase tables with FAQ accordion and 1–5★ widget.
-- ℹ️ **About** page with mission, "How it works", team, stats.
-- 🔍 Real-time product search (Supabase `ilike`)
-- 💚 Wishlist (localStorage)
-- 🦴 Loading skeletons everywhere (no spinners)
-- 📱 Fully responsive, sticky navbar, cart badge, mobile menu
-- 📲 Basic PWA manifest
+## Architecture
 
----
+| Layer | Implementation |
+|---|---|
+| UI | React 18, TypeScript, Vite |
+| Styling | Tailwind CSS, shadcn/ui, Radix UI |
+| Routing | React Router |
+| Data fetching | TanStack Query |
+| Forms | React Hook Form, Zod |
+| Charts | Recharts |
+| Backend services | Supabase |
+| Data | PostgreSQL, Supabase Auth, Row Level Security, Realtime |
+| Client state | React Context for auth/cart; localStorage wishlist |
 
-## 🧰 Tech Stack
+The database scripts are in `supabase/schema.sql` and `supabase/seed.sql`. The seed file is intended for development/demo data, not production records.
 
-| Layer        | Tools                                                                    |
-|--------------|--------------------------------------------------------------------------|
-| Frontend     | **React 18**, **TypeScript**, **Vite 5**, **Tailwind CSS v3**            |
-| UI Kit       | **shadcn/ui** (Radix), **lucide-react**                                  |
-| State / Data | **@tanstack/react-query**, React Context (Auth, Cart)                    |
-| Forms        | **react-hook-form** + **zod**                                            |
-| Routing      | **react-router-dom v6**                                                  |
-| Charts       | **Recharts**                                                             |
-| Backend      | **Supabase** — Postgres, Auth, RLS, Realtime, Edge Functions             |
+## Screenshots
 
----
+No application screenshots are currently committed in this repository. The `public/placeholder.svg` file is a placeholder asset, not a product screenshot. Add real captures of the home, shop, group-order and vendor screens here when available.
 
-## 🎨 Design System
+## Local setup
 
-Strict palette — defined as HSL semantic tokens in `src/index.css`:
+### Requirements
 
-| Token              | Hex        | Use                                |
-|--------------------|------------|------------------------------------|
-| `--background`     | `#F5F5F0`  | Off-white surfaces                 |
-| `--primary`        | `#1B2F5E`  | Navy brand color                   |
-| `--primary-dark`   | `#0A1628`  | Navbar/footer dark navy            |
-| `--gold`           | `#D4A847`  | CTA + badges only                  |
-| `--foreground`     | `#1A1A2E`  | Text on light                      |
-
-Fonts: **Poppins** (display) + **Inter** (body).
-
----
-
-## ✅ Prerequisites
-
-- **Node.js 18+** and **npm**
-- **Git**
-- A **Supabase account** with access to project `kniahmmqknftnboqener`
-
----
-
-## 🚀 Local Setup
+- Node.js 18+
+- npm
+- A Supabase project
 
 ```bash
-# 1. Clone
-git clone <your-fork-url> hostelkart
-cd hostelkart
-
-# 2. Install
+git clone https://github.com/AzmatSiddiqui18/student-shelf-suite.git
+cd student-shelf-suite
 npm install
 ```
 
-### 3. Verify the Supabase client
+Configure the Supabase client for your own project. The current project source includes a client configuration file; replace any project-specific values with your own URL and public anon key. Do not put a service-role key in browser code.
 
-Open `src/lib/supabase.ts` — the URL and anon key are **already hardcoded** as required:
+Run the schema and seed scripts in the Supabase SQL Editor, in this order:
 
-```ts
-export const supabase = createClient(
-  "https://kniahmmqknftnboqener.supabase.co",
-  "<anon-key>"
-);
-```
+1. `supabase/schema.sql`
+2. `supabase/seed.sql`
 
-> No `.env` file is needed. The credentials are intentionally hardcoded for this project.
+Enable the Email provider in Supabase Authentication and review the RLS policies before using non-demo data.
 
-### 4. Provision the database
-
-Open the SQL editor:
-👉 https://supabase.com/dashboard/project/kniahmmqknftnboqener/sql
-
-Run, in order:
-
-1. Paste & run **`supabase/schema.sql`** — creates all enums, tables, RLS policies, triggers, and the `handle_new_user()` profile trigger.
-2. Paste & run **`supabase/seed.sql`** — inserts 6 categories, 10 vendors, 32 products, reviews, slots, and 10 mock orders.
-
-### 5. Enable Email Auth
-
-In Supabase Dashboard → **Authentication → Providers**:
-- Enable **Email** provider.
-- (Optional, recommended) Disable "Confirm email" for faster local testing.
-
-### 6. Run
+Start the app:
 
 ```bash
 npm run dev
-# → http://localhost:5173
 ```
 
----
+The Vite development server prints the local URL (normally `http://localhost:5173`).
 
-## 🔐 Environment Variables
+## Key routes
 
-Even though they're hardcoded, here's the reference table:
+The route set includes the home page, shop, product detail, cart, checkout, order confirmation, order history/detail, profile, login/register, group orders, vendor dashboard, complaints, feedback, contact and about pages.
 
-| Var                       | Example                                            | Notes              |
-|---------------------------|----------------------------------------------------|--------------------|
-| `VITE_SUPABASE_URL`       | `https://kniahmmqknftnboqener.supabase.co`         | Hardcoded in client|
-| `VITE_SUPABASE_ANON_KEY`  | `eyJhbGciOi...`                                    | Hardcoded in client|
+## Repository map
 
----
+```text
+src/
+├── components/       # Product cards, skeletons, route protection, layout
+├── contexts/         # Authentication and cart state
+├── hooks/            # Wishlist and shared hooks
+├── lib/              # Supabase client, types and formatting helpers
+├── pages/            # Shopping, checkout, account, vendor and support views
+└── App.tsx           # Routing and application providers
 
-## 🗂️ Folder Structure
-
-```
-hostelkart/
-├── public/
-│   └── manifest.webmanifest    # Basic PWA manifest
-├── supabase/
-│   ├── schema.sql              # Tables + enums + RLS + triggers
-│   └── seed.sql                # Mock data
-├── src/
-│   ├── components/
-│   │   ├── layout/             # Navbar, Footer, AppLayout
-│   │   ├── ui/                 # shadcn primitives
-│   │   ├── ProductCard.tsx
-│   │   ├── ProductSkeleton.tsx
-│   │   ├── ProtectedRoute.tsx
-│   │   └── StarRating.tsx
-│   ├── contexts/
-│   │   ├── AuthContext.tsx     # Supabase auth + profile
-│   │   └── CartContext.tsx     # Server-side cart in cart_items table
-│   ├── hooks/
-│   │   └── useWishlist.ts      # localStorage wishlist
-│   ├── lib/
-│   │   ├── supabase.ts         # Hardcoded Supabase client
-│   │   ├── types.ts            # DB types
-│   │   └── format.ts           # INR formatter, discount helper, join-code gen
-│   ├── pages/
-│   │   ├── Home.tsx
-│   │   ├── Shop.tsx
-│   │   ├── ProductDetail.tsx
-│   │   ├── Cart.tsx
-│   │   ├── Checkout.tsx
-│   │   ├── OrderConfirmation.tsx
-│   │   ├── Orders.tsx
-│   │   ├── OrderDetail.tsx
-│   │   ├── Profile.tsx
-│   │   ├── Login.tsx
-│   │   ├── Register.tsx
-│   │   ├── GroupOrders.tsx
-│   │   ├── Vendor.tsx
-│   │   ├── Complaints.tsx
-│   │   ├── Feedback.tsx
-│   │   ├── Contact.tsx
-│   │   ├── About.tsx
-│   │   └── NotFound.tsx
-│   ├── App.tsx                 # Router + providers
-│   ├── main.tsx
-│   └── index.css               # Design tokens
-├── tailwind.config.ts
-├── vite.config.ts
-└── package.json
+supabase/
+├── schema.sql        # Tables, relationships, policies and triggers
+└── seed.sql          # Development seed data
 ```
 
----
+## Demo and production boundaries
 
-## 🧪 Verifying Data in Supabase
+- Checkout currently includes mock payment choices; no live payment processor is integrated.
+- Use a separate Supabase project for development and production.
+- Verify RLS policies and server-side authorization before handling real student, vendor or order data.
+- Replace seed content and test accounts before any real deployment.
 
-Open the **Table Editor** at:
-https://supabase.com/dashboard/project/kniahmmqknftnboqener/editor
+## What this project demonstrates
 
-You should see populated rows in `categories`, `vendors`, `products`, `product_reviews`, `delivery_slots`, `orders`, `order_items`, etc.
-
-**Tip**: To make any signed-up user a `vendor`, run in the SQL editor:
-```sql
-update public.profiles
-set role = 'vendor'
-where email = 'you@example.com';
-
--- Then link them to an existing vendor row:
-update public.vendors
-set user_id = (select id from public.profiles where email = 'you@example.com')
-where shop_name = 'Campus Stationers';
-```
-
----
-
-## ⚡ Edge Functions
-
-This project uses direct Supabase client calls for all features. The `/supabase/functions/` folder is reserved for any Deno-based Supabase Edge Functions you wish to add (deploy via `supabase functions deploy <name>`).
-
----
-
-## 🤝 Contributing
-
-1. Fork the repo
-2. Create a feature branch: `git checkout -b feat/my-thing`
-3. Commit: `git commit -m "feat: add my thing"`
-4. Push & open a PR
-
----
-
-## 📜 License
-
-MIT © HostelKart team
-
----
-
-## 🙏 Acknowledgements
-
-- **Prof. Yuvraj Nikam** — for guidance & mentorship
-- **MIT Art Design & Technology University, Pune** — for the campus & community
-- **Supabase** — for an incredible BaaS
-- **shadcn/ui**, **Tailwind**, **Lucide**, **Unsplash** — for making this beautiful
+A multi-role full-stack product with a real-time collaborative workflow, database-backed catalog and orders, vendor operations, and a defined student-facing user journey.
