@@ -27,6 +27,12 @@
 
 React 18 · TypeScript · Vite · Tailwind CSS · React Router · TanStack Query · Supabase PostgreSQL · Auth · Realtime
 
+## Local preview
+
+![HostelKart About page](./screenshots/about.png)
+
+The static About route renders without credentials. The shop and account flows require the configured Supabase project and its schema.
+
 ## Run locally
 
 **Requirements:** Node.js 18+, npm, Supabase project.
